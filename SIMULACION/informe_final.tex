@@ -1,0 +1,450 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+
+% CONFIGURACIÓN APA 7ma EDICIÓN
+\geometry{letterpaper,left=2.54cm,right=2.54cm,top=2.54cm,bottom=2.54cm}
+\doublespacing % Interlineado doble en todo el documento
+\setlength{\parindent}{1.27cm} % Sangría de 1.27 cm en la primera línea
+
+% Configuración de numeración (esquina superior derecha)
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\thepage}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[R]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% Configuración de hipervínculos
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    pdftitle={Aplicacion de Ecuaciones Diferenciales},
+}
+
+% Configuración de código
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+% Títulos APA 7ma Edición
+\titleformat{\section}{\centering\bfseries}{\thesection.}{1em}{} % Nivel 1: Centrado, Negrita
+\titlespacing*{\section}{0pt}{2ex}{2ex}
+\titleformat{\subsection}{\bfseries}{\thesubsection.}{1em}{} % Nivel 2: Izquierda, Negrita
+\titlespacing*{\subsection}{0pt}{2ex}{1ex}
+\titleformat{\subsubsection}{\bfseries\itshape}{\thesubsubsection.}{1em}{} % Nivel 3: Izquierda, Negrita, Cursiva
+\titlespacing*{\subsubsection}{0pt}{1ex}{1ex}
+
+\begin{document}
+
+% PORTADA (Página 1 numerada)
+\begin{titlepage}
+\vspace*{1in} % Espacio en blanco superior APA
+\begin{center}
+\textbf{Aplicación de Ecuaciones Diferenciales: Ley de Enfriamiento de Newton y Modelos Lineales de Orden Superior en la Ingeniería de Software}\par
+\vspace{2\baselineskip}
+Jhon Andres Ramirez Portillo\par
+Facultad de Ingeniería, Universidad Cooperativa de Colombia\par
+Ecuaciones Diferenciales\par
+Docente: Yesika Viviana Nañez Valdez\par
+14 de mayo de 2026
+\end{center}
+\end{titlepage}
+
+\newpage
+
+% TABLA DE CONTENIDO (Opcional en APA, pero muy útil)
+\begin{center}
+\textbf{Tabla de Contenido}
+\end{center}
+\tableofcontents
+
+\newpage
+
+% RESUMEN 
+\begin{center}
+\textbf{Resumen}
+\end{center}
+
+% El resumen en APA es el único párrafo que NO lleva sangría
+\noindent Las ecuaciones diferenciales constituyen pilares fundamentales en el modelado matemático de sistemas físicos e informáticos. En este trabajo se aplicaron ecuaciones diferenciales de primer y segundo orden para modelar fenómenos relevantes en la ingeniería de software, específicamente la ley de enfriamiento de Newton para el manejo térmico de procesadores y modelos lineales de orden superior para analizar dinámicas de recursos en servidores. Se resolvieron cinco escenarios operacionales críticos: uso de CPU, solicitudes activas, recuperación de servidores, balanceo de carga y flujo de paquetes en red. Los resultados muestran que cada modelo presenta características de estabilidad distintas, desde comportamientos sobreamortiguados estables hasta respuestas oscilatorias divergentes, proporcionando un marco matemático sólido para la toma de decisiones en administración de infraestructura tecnológica.
+
+\vspace{1\baselineskip}
+\noindent \textit{Palabras clave:} ecuaciones diferenciales, ley de enfriamiento de Newton, modelado matemático, ingeniería de software, sistemas de segundo orden.
+
+\newpage
+
+% INTRODUCCION
+\section{Introducción}
+
+Las ecuaciones diferenciales constituyen uno de los pilares fundamentales del modelado matemático en ingeniería y ciencias aplicadas. Una ecuación diferencial ordinaria describe la relación entre una función desconocida, sus variables independientes y sus derivadas, representando de manera precisa las tasas de cambio temporales o espaciales (Zill, 2018).
+
+En el ámbito de la Ingeniería de Software, la dinámica de sistemas de cómputo, la asignación de recursos y el rendimiento térmico de infraestructura crítica obedecen a comportamientos transitorios que se describen y controlan formalmente a través de ecuaciones diferenciales de primer y segundo orden (Patterson y Hennessy, 2013). El manejo térmico de procesadores de alto rendimiento representa un problema crítico de confiabilidad física y lógica (Incropera et al., 2007). Los microprocesadores disipan grandes cantidades de energía; si la temperatura supera ciertos límites, se activa la degradación térmica o fallas permanentes en el silicio. Modelar este fenómeno mediante la Ley de Enfriamiento de Newton permite al sistema operativo implementar daemons de monitoreo adaptativo y predecir ventanas de tiempo seguras de operación crítica (Patterson y Hennessy, 2013).
+
+Por otro lado, los fenómenos de orden superior que involucran inercias, tasas de cambio acumulativas o amortiguación de flujos de datos se modelan matemáticamente mediante ecuaciones de segundo orden con coeficientes constantes. La variable de control $x$ como variable independiente de referencia permite analizar el comportamiento dinámico transitorio y estacional de las variables de estado del software, como la carga de CPU, colas de solicitudes o flujos de paquetes en canales de comunicación.
+
+Este trabajo tiene como objetivo aplicar los fundamentos de las ecuaciones diferenciales de primer y segundo orden para modelar fenómenos reales en la ingeniería de software, específicamente el enfriamiento de procesadores y la dinámica de recursos en servidores.
+
+% MARCO TEORICO
+\section{Marco Teórico}
+
+Las ecuaciones diferenciales se utilizan ampliamente en la modelación de fenómenos naturales y tecnológicos. A continuación se presentan los fundamentos teóricos necesarios para comprender los modelos desarrollados en este trabajo.
+
+\subsection{Ecuaciones Diferenciales de Primer Orden}
+
+Una ecuación diferencial lineal se denota como $\frac{dx}{dt} = kx$, donde $\frac{dx}{dt}$ representa la razón en la que cambia una cantidad $x$ en el tiempo $t$ y $k$ es la constante de proporcionalidad. Esta ecuación sirve como modelo para fenómenos de crecimiento o decaimiento, crecimiento de poblaciones y problemas de mezclas (Zill, 2018).
+
+La constante de proporcionalidad $k$ se determina a partir de la solución del problema con valores iniciales, usando una medida posterior de $x$ al tiempo $t_1 > t_0$.
+
+\subsubsection*{Crecimiento y Decrecimiento de Poblaciones}
+
+Se puede expresar la ecuación lineal de forma estándar como:
+
+\begin{equation}
+\frac{dP}{dt} = kP \quad \text{que es lo mismo que} \quad \frac{dP}{dt} - kP = 0
+\end{equation}
+
+Ecuación que se puede resolver por variables separables:
+
+\begin{equation}
+\frac{dP}{P} = k \cdot dt
+\end{equation}
+
+\subsubsection*{Ley de Enfriamiento de Newton}
+
+La formulación matemática de la ley empírica de Newton del enfriamiento o calentamiento de un objeto, se expresa mediante la ecuación diferencial lineal de primer orden:
+
+\begin{equation}
+\frac{dT}{dt} = k(T - T_m)
+\end{equation}
+
+donde $k$ es una constante de proporcionalidad, $T(t)$ es la temperatura del objeto para $t > 0$, y $T_m$ es la temperatura ambiente. La ecuación se puede resolver por variables separables:
+
+\begin{equation}
+\frac{dT}{(T - T_m)} = k \cdot dt
+\end{equation}
+
+Esta ley establece que la tasa de cambio de temperatura de un cuerpo es proporcional a la diferencia entre la temperatura del cuerpo y la temperatura del medio que lo rodea (Incropera et al., 2007).
+
+\subsection{Ecuaciones Diferenciales Lineales de Segundo Orden}
+
+Una ecuación diferencial lineal de segundo orden homogénea con coeficientes constantes tiene la forma general:
+
+\begin{equation}
+a y'' + b y' + c y = 0
+\end{equation}
+
+donde $y = y(x)$ es la función incógnita que depende de la variable independiente $x$. Para encontrar su solución complementaria $y_c(x)$, se propone una solución de tipo exponencial $y = e^{mx}$. Sustituyendo sus derivadas en la ecuación diferencial, se obtiene la ecuación característica:
+
+\begin{equation}
+a m^2 + b m + c = 0
+\end{equation}
+
+La naturaleza de las raíces $m_1$ y $m_2$ define el comportamiento del sistema en tres casos fundamentales:
+
+\begin{itemize}
+    \item \textbf{Raíces reales y distintas ($b^2 - 4ac > 0$).} Sistema sobreamortiguado. La solución general es:
+
+    \begin{equation}
+    y_c(x) = C_1 e^{m_1 x} + C_2 e^{m_2 x}
+    \end{equation}
+
+    \item \textbf{Raíces reales y repetidas ($b^2 - 4ac = 0$).} Sistema críticamente amortiguado ($m_1 = m_2 = m$). La solución general es:
+
+    \begin{equation}
+    y_c(x) = (C_1 + C_2 x) e^{m x}
+    \end{equation}
+
+    \item \textbf{Raíces complejas conjugadas ($b^2 - 4ac < 0$).} Sistema subamortiguado ($m = \alpha \pm \beta i$). La solución general es:
+
+    \begin{equation}
+    y_c(x) = e^{\alpha x} \left( C_1 \cos(\beta x) + C_2 \sin(\beta x) \right)
+    \end{equation}
+\end{itemize}
+
+Para ecuaciones no homogéneas de la forma $a y'' + b y' + c y = g(x)$, la solución completa es $y(x) = y_c(x) + y_p(x)$, donde $y_p(x)$ es una solución particular determinada mediante el método de coeficientes indeterminados (Zill, 2018).
+
+\section{Descripción de los Fenómenos a Modelar}
+
+\subsection{Enfriamiento de un Procesador}
+
+Se modela el enfriamiento de un procesador de alto rendimiento que opera inicialmente a una temperatura crítica de $100^\circ$C en un entorno climatizado a una temperatura constante de $T_m = 25^\circ$C (Incropera et al., 2007). Las variables involucradas son:
+
+\begin{itemize}
+    \item $t$: Tiempo transcurrido desde el inicio de la refrigeración activa, medido en minutos.
+    \item $T(t)$: Temperatura instantánea del procesador en el instante $t$.
+    \item $T_m$: Temperatura del medio ambiente o entorno.
+    \item $k$: Coeficiente térmico de proporcionalidad del sistema de refrigeración.
+\end{itemize}
+
+\subsection{Dinámica de Recursos y Servidores}
+
+Se analizan cinco escenarios operacionales críticos en la administración de servidores e infraestructura de red bajo la variable de control independiente $x$ (Cengel y Boles, 2014):
+
+\begin{enumerate}
+    \item \textbf{Uso de CPU de un Servidor:} Porcentaje de procesamiento $y(x)$ bajo una política de escalado dinámico.
+    \item \textbf{Cantidad de Solicitudes Activas:} Carga transitoria $y(x)$ de solicitudes en una API web tras un pico de tráfico.
+    \item \textbf{Proceso de Recuperación de un Servidor:} Porcentaje de recursos disponibles $y(x)$ durante un reinicio.
+    \item \textbf{Balanceador de Carga:} Número de conexiones simultáneas activas $y(x)$ distribuyéndose bajo amortiguación de colas.
+    \item \textbf{Flujo de Paquetes en Red:} Tráfico de red $y(x)$ afectado por ráfagas periódicas externas.
+\end{enumerate}
+
+\section{Análisis del Modelo Matemático}
+
+\subsection{Resolución del Modelo de Primer Orden: Procesador}
+
+Partiendo de la solución analítica de la Ley de Enfriamiento de Newton $T(t) = T_m + C e^{kt}$, donde $T_m = 25^\circ$C:
+
+\begin{enumerate}
+    \item Condiciones iniciales: $T(0) = 100^\circ$C, por lo tanto $100 = 25 + C$, entonces $C = 75$.
+    \item Evaluación de la constante $k$ con $T(10) = 80^\circ$C, por lo tanto $80 = 25 + 75 e^{10k}$, entonces $e^{10k} = \frac{11}{15}$, lo que da como resultado $k \approx -0.03101$ min$^{-1}$.
+\end{enumerate}
+
+El modelo particular es:
+
+\begin{equation}
+T(t) = 25 + 75 e^{-0.03101 t}
+\end{equation}
+
+Consideraciones y respuestas clave:
+
+\begin{itemize}
+    \item \textbf{Temperatura a los 20 minutos:} $T(20) = 25 + 75 e^{-0.03101(20)} \approx 65.33^\circ$C.
+    \item \textbf{Tiempo para reinicio seguro a $40^\circ$C:} $t = \frac{\ln(0.2)}{-0.03101} \approx 51.9$ minutos.
+\end{itemize}
+
+\subsection{Resolución de Modelos de Segundo Orden}
+
+\subsubsection*{Modelo 1: Uso de CPU del Servidor}
+
+Ecuación diferencial: $y'' - 5y' + 6y = 0$, con $y(0) = 40$ y $y'(0) = 10$.
+
+\begin{enumerate}
+    \item Ecuación característica: $m^2 - 5m + 6 = 0$. Raíces: $m_1 = 2$, $m_2 = 3$.
+    \item Solución general: $y(x) = C_1 e^{2x} + C_2 e^{3x}$
+    \item Condiciones iniciales: $C_1 = 110$ y $C_2 = -70$.
+    \item Solución particular:
+
+    \begin{equation}
+    y(x) = 110 e^{2x} - 70 e^{3x}
+    \end{equation}
+\end{enumerate}
+
+Consideración: Las raíces son reales y positivas ($m_1, m_2 > 0$), indicando un comportamiento divergente e inestable. Representa una fuga de recursos o bucle infinito que satura la CPU exponencialmente.
+
+\subsubsection*{Modelo 2: Cantidad de Solicitudes en Plataforma}
+
+Ecuación diferencial: $y'' + 7y' + 10y = 0$, con $y(0) = 120$ y $y'(0) = -15$.
+
+\begin{enumerate}
+    \item Ecuación característica: $m^2 + 7m + 10 = 0$. Raíces: $m_1 = -2$, $m_2 = -5$.
+    \item Solución general: $y(x) = C_1 e^{-2x} + C_2 e^{-5x}$
+    \item Condiciones iniciales: $C_1 = 195$ y $C_2 = -75$.
+    \item Solución particular:
+
+    \begin{equation}
+    y(x) = 195 e^{-2x} - 75 e^{-5x}
+    \end{equation}
+\end{enumerate}
+
+Consideración: Raíces reales, distintas y negativas indican un sistema sobreamortiguado y estable. A largo plazo, las solicitudes se drenan rápidamente hacia cero sin oscilaciones perjudiciales.
+
+\subsubsection*{Modelo 3: Proceso de Recuperación de Servidor}
+
+Ecuación diferencial: $y'' + 6y' + 9y = 0$, con $y(0) = 70$ y $y'(0) = 8$.
+
+\begin{enumerate}
+    \item Ecuación característica: $m^2 + 6m + 9 = 0$. Raíz repetida: $m_1 = m_2 = -3$.
+    \item Solución general: $y(x) = (C_1 + C_2 x) e^{-3x}$
+    \item Condiciones iniciales: $C_1 = 70$ y $C_2 = 218$.
+    \item Solución particular:
+
+    \begin{equation}
+    y(x) = (70 + 218 x) e^{-3x}
+    \end{equation}
+\end{enumerate}
+
+Consideración: Sistema críticamente amortiguado y estable. Garantiza el retorno más rápido a la estabilización de los recursos.
+
+\subsubsection*{Modelo 4: Balanceador de Carga}
+
+Ecuación diferencial: $4y'' + 12y' + 9y = 0$, con $y(0) = 50$ y $y'(0) = -5$.
+
+\begin{enumerate}
+    \item Ecuación característica: $4m^2 + 12m + 9 = 0$. Raíz repetida: $m_1 = m_2 = -1.5$.
+    \item Solución general: $y(x) = (C_1 + C_2 x) e^{-1.5x}$
+    \item Condiciones iniciales: $C_1 = 50$ y $C_2 = 70$.
+    \item Solución particular:
+
+    \begin{equation}
+    y(x) = (50 + 70x) e^{-1.5x}
+    \end{equation}
+\end{enumerate}
+
+Consideración: Comportamiento críticamente amortiguado. El balanceador desconecta excedentes suavemente sin crear picos de latencia.
+
+\subsubsection*{Modelo 5: Flujo de Paquetes en una Red}
+
+Ecuación diferencial: $y'' - 2y' + 5y = 15e^x$.
+
+\begin{enumerate}
+    \item Solución complementaria ($y_c$): Raíces $1 \pm 2i$. Resulta en $y_c(x) = e^{x} \left( C_1 \cos(2x) + C_2 \sin(2x) \right)$.
+    \item Solución particular ($y_p$): $A = 3.75$.
+    \item Solución general completa:
+
+    \begin{equation}
+    y(x) = e^{x} \left( C_1 \cos(2x) + C_2 \sin(2x) + 3.75 \right)
+    \end{equation}
+\end{enumerate}
+
+Consideración: La parte real es positiva ($\alpha = 1 > 0$), indicando un sistema altamente inestable y oscilatorio divergente. Modela un colapso en la red por congestión cíclica.
+
+\section{Presentación de la Simulación}
+
+A continuación se detalla el script en Python desarrollado para visualizar el comportamiento dinámico de los sistemas expuestos.
+
+\begin{lstlisting}[language=Python, caption={Script de simulación de modelos en función de las variables t y x.}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 10, 500)
+t_cooling = np.linspace(0, 100, 500)
+
+T_procesador = 25 + 75 * np.exp(-0.03101 * t_cooling)
+
+y_model1 = 110 * np.exp(2*x) - 70 * np.exp(3*x)
+y_model2 = 195 * np.exp(-2*x) - 75 * np.exp(-5*x)
+y_model3 = (70 + 218*x) * np.exp(-3*x)
+y_model4 = (50 + 70*x) * np.exp(-1.5*x)
+y_model5 = np.exp(x) * (10*np.cos(2*x) + 5*np.sin(2*x) + 3.75)
+
+fig, axs = plt.subplots(3, 2, figsize=(12, 12))
+
+axs[0, 0].plot(t_cooling, T_procesador, 'r-', label='Temperatura')
+axs[0, 0].axhline(25, color='gray', linestyle='--', label='Tm = 25C')
+axs[0, 0].axhline(40, color='green', linestyle=':', label='Reinicio (40C)')
+axs[0, 0].set_title('Modelo 1er Orden: Enfriamiento de CPU')
+axs[0, 0].set_xlabel('Tiempo t (min)')
+axs[0, 0].set_ylabel('Temperatura T(t) (C)')
+axs[0, 0].legend()
+axs[0, 0].grid(True)
+
+axs[0, 1].plot(x, y_model1, 'b-', label='y(x)')
+axs[0, 1].set_title('Modelo 2do Orden: Uso CPU (Inestable)')
+axs[0, 1].set_xlabel('Variable x')
+axs[0, 1].set_ylabel('CPU y(x) (%)')
+axs[0, 1].legend()
+axs[0, 1].grid(True)
+
+axs[1, 0].plot(x, y_model2, 'g-', label='y(x)')
+axs[1, 0].set_title('Modelo 2do Orden: Peticiones (Sobreamortiguado)')
+axs[1, 0].set_xlabel('Variable x')
+axs[1, 0].set_ylabel('Solicitudes y(x)')
+axs[1, 0].legend()
+axs[1, 0].grid(True)
+
+axs[1, 1].plot(x, y_model3, 'm-', label='y(x)')
+axs[1, 1].set_title('Modelo 2do Orden: Recuperación Servidor')
+axs[1, 1].set_xlabel('Variable x')
+axs[1, 1].set_ylabel('Recursos y(x) (%)')
+axs[1, 1].legend()
+axs[1, 1].grid(True)
+
+axs[2, 0].plot(x, y_model4, 'c-', label='y(x)')
+axs[2, 0].set_title('Modelo 2do Orden: Balanceador')
+axs[2, 0].set_xlabel('Variable x')
+axs[2, 0].set_ylabel('Conexiones y(x)')
+axs[2, 0].legend()
+axs[2, 0].grid(True)
+
+axs[2, 1].plot(x, y_model5, 'y-', label='y(x)')
+axs[2, 1].set_title('Modelo 2do Orden: Tráfico Red (Oscilatorio)')
+axs[2, 1].set_xlabel('Variable x')
+axs[2, 1].set_ylabel('Paquetes y(x) / s')
+axs[2, 1].legend()
+axs[2, 1].grid(True)
+
+plt.tight_layout()
+plt.savefig('simulacion_completa.png')
+plt.show()
+\end{lstlisting}
+
+\section{Reflexiones Finales}
+
+La ingeniería de software moderna no solo se limita a la escritura de código lógico abstracto; tiene un rol vital en la automatización, monitorización y control en tiempo real de sistemas físicos complejos modelados por ecuaciones diferenciales (Patterson y Hennessy, 2013).
+
+A partir de este análisis colaborativo, se identificaron los siguientes aportes interdisciplinarios:
+
+\begin{itemize}
+    \item \textbf{Firmware Adaptativo:} Los sistemas embebidos modernos pueden programar internamente la curva transitoria resuelta de enfriamiento de Newton, lo que permite calcular de forma predictiva el tiempo de enfriamiento sin forzar el hardware a realizar lecturas continuas mediante sensores (Patterson y Hennessy, 2013).
+    \item \textbf{Controladores de Auto-escalado:} En servicios en la nube, las ecuaciones de segundo orden como el balanceador de carga o las solicitudes, en función de la variable transitoria $x$, permiten programar políticas dinámicas basadas en derivadas, detectando aceleraciones transitorias de tráfico antes de que el servidor alcance saturación física.
+    \item \textbf{Estabilidad Lógica de Sistemas:} Entender matemáticamente la inestabilidad divergente previene que los diseñadores de software de red configuren parámetros de reintento TCP que generen congestión cíclica y caídas de infraestructura a gran escala.
+\end{itemize}
+
+\newpage
+
+% REFERENCIAS
+\begin{center}
+\textbf{Referencias}
+\end{center}
+
+\hangindent=1.27cm
+\hangafter=1
+Cengel, Y. A. y Boles, M. A. (2014). \textit{Termodinámica} (8.$^{a}$ ed.). McGraw-Hill Education.
+
+\hangindent=1.27cm
+\hangafter=1
+Incropera, F. P., DeWitt, D. P., Bergman, T. L. y Lavine, A. S. (2007). \textit{Fundamentals of heat and mass transfer} (6.$^{a}$ ed.). John Wiley \& Sons.
+
+\hangindent=1.27cm
+\hangafter=1
+Patterson, D. A. y Hennessy, J. L. (2013). \textit{Computer organization and design: The hardware/software interface} (5.$^{a}$ ed.). Morgan Kaufmann.
+
+\hangindent=1.27cm
+\hangafter=1
+Simmons, G. F. (2017). \textit{Ecuaciones diferenciales con aplicaciones y notas históricas} (3.$^{a}$ ed.). McGraw-Hill Education.
+
+\hangindent=1.27cm
+\hangafter=1
+Zill, D. G. (2018). \textit{Ecuaciones diferenciales con aplicaciones de modelado} (11.$^{a}$ ed.). Cengage Learning.
+
+\end{document}
